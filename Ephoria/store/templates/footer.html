@@ -1,0 +1,599 @@
+<!-- {% load static %} -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg" sizes="32x32" href="{% static 'assets/Logo.svg' %}">
+    <!-- <link rel="stylesheet" href="{% static 'css/style.css' %}"> -->
+     <link rel="stylesheet" href="{% static 'css/main' %}">
+    <link rel='stylesheet'
+        href='https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-straight/css/uicons-regular-straight.css'>
+    <link rel='stylesheet'
+        href='https://cdn-uicons.flaticon.com/2.6.0/uicons-solid-straight/css/uicons-solid-straight.css'>
+        <style>
+            /* footer section */
+*{
+	margin: 0;
+	padding: 0;
+	border: 0;
+	vertical-align: baseline;
+	font-weight: normal;
+	text-decoration: none;
+	outline: none;
+	-webkit-box-sizing: border-box;
+	-moz-box-sizing: border-box;
+	box-sizing: border-box;
+}
+ol, ul {
+	list-style: none;
+}
+@font-face {
+    font-family: 'Caustenlight';
+    src: url('../fonts/Causten-ExtraLight.woff2') format('woff2');
+        /* url('../fonts/Causten-ExtraLight.woff') format('woff'); */
+    font-weight: 200;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Caustenmedium';
+    src: url('../fonts/Causten-Medium.woff2') format('woff2');
+        /* url('../fonts/Causten-Medium.woff') format('woff'); */
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+html,
+body {
+    height: 100%;
+    width: 100%;
+    font-family:'Caustenmedium' , sans-serif;
+    color: #3C4242;
+}
+.wrapper{width: 90%; margin: 0 auto;max-width: 1280px;}
+footer{
+  width: 100%;
+  background-color: #3C4242;
+  padding: 40px 0 40px 0;
+  margin-top: 60px;
+}
+footer .more-imformation{
+  display: flex;
+  width: 90%;
+  margin: auto;
+  
+}
+footer .more-imformation .box1{
+  width: 20%;
+  padding-right: 40px;
+}
+footer .more-imformation .box2{
+  width: 20%;
+  padding-right: 40px;
+}
+footer .more-imformation .box3{
+  width: 20%;
+  padding-right: 40px;
+}
+footer .more-imformation .box4{
+  width: 40%;
+  padding-right: 40px;
+}
+.footer-lists a{
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 39.04px;
+  color: #F6F6F6;
+}
+.footer-heading h2{
+  font-size:
+  28.58px ;
+  line-height: 61.99px;
+  font-weight: 700;
+  color: #F6F6F6;
+}
+
+.app-store-list{
+  width: 100%;
+  display: flex;
+  padding-right: 120px;
+
+  justify-content: space-between;
+}
+.store-left .facebook a img{
+  display: inline-block;
+  padding: 11px 15px;
+  background-color: #F6F6F6;
+  color: white;
+  border-radius: 10px;
+  margin-right: 10px;
+}
+.store-left{
+  margin-top: 87px;
+}
+.store-left .facebook a img:hover{
+  background-color: blue;
+}
+.store-left .instagram a img{
+  display: inline-block;
+  padding: 11px 12px;
+  background-color: #F6F6F6;
+  color: white;
+  border-radius: 10px;
+  margin-right: 10px;
+}
+.store-left .instagram a img:hover{
+  /* background-color:rgb( 225, 48, 108); */
+  background: linear-gradient(45deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5);
+}
+.store-left .twitter a img{
+  display: inline-block;
+  padding: 11px 12px;
+  background-color: #F6F6F6;
+  color: white;
+  border-radius: 10px;
+  margin-right: 10px;
+}
+.store-left .twitter a img:hover{
+  /* background-color: #0096ff; */
+  background: linear-gradient(45deg, #1DA1F2, #0D8ECF);
+}
+.store-left .linkdin a img{
+  display: inline-block;
+  padding: 11px 12px;
+  background-color: #F6F6F6;
+  color: white;
+  border-radius: 10px;
+  margin-right: 10px;
+}
+.store-left .linkdin a img:hover{
+  /* background-color: #0073b1; */
+  background: linear-gradient(45deg, #0077B5, #004182);
+}
+.download{
+  font-size:
+  28.58px ;
+  line-height: 61.99px;
+  font-weight: 700;
+  padding-bottom: 20px;
+  color: #F6F6F6;
+
+}
+.popular_category{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 48px;
+  padding-right: 48px;
+}
+.popular_category h2{
+  font-size:
+  23px ;
+  line-height: 61.99px;
+  font-weight: 700;
+  color: #F6F6F6;
+}
+.popular_category #toggleBtn{
+ cursor: pointer;
+ width: 30px;
+}
+.copyright{
+  font-size: 17px;
+  font-weight: 
+  700;
+  line-height: 36px;
+  padding-bottom: 1px;
+  color: #F6F6F6;
+  text-align: center;
+}
+#content{
+  padding-left: 4%;
+  display: none;
+
+}
+@media (max-width:1105px){
+.title {
+  display: flex
+;
+  align-items: center;
+}
+.title img {
+    width: 6px;
+    height: 25px;
+}
+.title h2 {
+  font-size: 29px;
+  font-weight: 600;
+  line-height: 33.5px;
+  padding-left: 14px;
+  letter-spacing: 2%;
+}
+.footer-heading h2 {
+  font-size: 24px;
+  line-height: 61.99px;
+  font-weight: 700;
+  color: #F6F6F6;
+}
+.footer-lists a {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 39.04px;
+  color: #F6F6F6;
+}
+.store-left .facebook a img {
+  display: inline-block;
+  padding: 9px 12px;
+  background-color: #F6F6F6;
+  color: white;
+  border-radius: 10px;
+  margin-right: 10px;
+}
+.store-left .instagram a img {
+  display: inline-block;
+  padding: 10px 9px;
+  background-color: #F6F6F6;
+  color: white;
+  border-radius: 10px;
+  margin-right: 10px;
+}
+.store-left .twitter a img {
+  display: inline-block;
+  padding: 10px 9px;
+  background-color: #F6F6F6;
+  color: white;
+  border-radius: 10px;
+  margin-right: 10px;
+}
+.store-left .linkdin a img {
+  display: inline-block;
+  padding: 11px 10px;
+  background-color: #F6F6F6;
+  color: white;
+  border-radius: 10px;
+  margin-right: 10px;
+}
+.download {
+  font-size: 24px;
+  line-height: 61.99px;
+  font-weight: 700;
+  padding-bottom: 20px;
+  color: #F6F6F6;
+}
+.playstore{
+  width: 144px;
+}
+.popular_category h2 {
+  font-size: 22px;
+  line-height: 61.99px;
+  font-weight: 700;
+  color: #F6F6F6;
+}
+.popular_category #toggleBtn {
+  cursor: pointer;
+  width: 29px;
+}
+.copyright {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 36px;
+    padding-bottom: 1px;
+    color: #F6F6F6;
+    text-align: center;
+}
+
+}
+@media (max-width:905px){
+  footer .more-imformation {
+    display: flex;
+    width: 90%;
+    margin: auto;
+    flex-wrap: wrap;
+}
+footer .more-imformation .box1 {
+  width: 30%;
+  padding-right: 40px;
+}
+footer .more-imformation .box2 {
+  width: 30%;
+  padding-right: 40px;
+}
+footer .more-imformation .box3 {
+  width: 30%;
+  padding-right: 40px;
+}
+footer .more-imformation .box4 {
+    width: 41%;
+    padding-right: 40px;
+}
+}
+@media (max-width:768px){
+    .footer-heading h2 {
+    font-size: 22px;
+    line-height: 61.99px;
+    font-weight: 700;
+    color: #F6F6F6;
+}
+.download {
+  font-size: 22px;
+  line-height: 61.99px;
+  font-weight: 700;
+  padding-bottom: 20px;
+  color: #F6F6F6;
+}
+.app-store-list {
+  width: 100%;
+  display: flex;
+  padding-right: 0px;
+  justify-content: space-between;
+}
+}
+@media (max-width:640px){
+      .title h2 {
+      font-size: 27px;
+      font-weight: 600;
+      line-height: 33.5px;
+      padding-left: 14px;
+      letter-spacing: 2%;
+  }
+  .title img {
+    width: 6px;
+    height: 20px;
+}
+    .store-left .facebook a img {
+        display: inline-block;
+        padding: 6px 10px;
+        background-color: #F6F6F6;
+        color: white;
+        border-radius: 10px;
+        margin-right: 10px;
+    }
+    .store-left .instagram a img {
+        display: inline-block;
+        padding: 7px 8px;
+        background-color: #F6F6F6;
+        color: white;
+        border-radius: 10px;
+        margin-right: 10px;
+    }
+    .store-left .twitter a img {
+        display: inline-block;
+        padding: 7px 7px;
+        background-color: #F6F6F6;
+        color: white;
+        border-radius: 10px;
+        margin-right: 10px;
+    }
+    .store-left .linkdin a img {
+      display: inline-block;
+      padding: 8px 8px;
+      background-color: #F6F6F6;
+      color: white;
+      border-radius: 10px;
+      margin-right: 10px;
+  }
+  .playstore {
+    width: 122px;
+}
+.popular_category h2 {
+  font-size: 20px;
+  line-height: 61.99px;
+  font-weight: 700;
+  color: #F6F6F6;
+}
+.download {
+  font-size: 20px;
+  line-height: 61.99px;
+  font-weight: 700;
+  padding-bottom: 20px;
+  color: #F6F6F6;
+}
+.popular_category #toggleBtn {
+  cursor: pointer;
+  width: 25px;
+}
+    .copyright {
+        font-size: 13px;
+        font-weight: 700;
+        line-height: 36px;
+        padding-bottom: 1px;
+        color: #F6F6F6;
+        text-align: center;
+    }
+    .footer-heading h2 {
+      font-size: 21px;
+      line-height: 61.99px;
+      font-weight: 700;
+      color: #F6F6F6;
+  }
+  .footer-lists a {
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 39.04px;
+    color: #F6F6F6;
+}
+}
+@media (max-width:550px){
+  footer .more-imformation .box1 {
+    width: 46%;
+    padding-right: 20px;
+}
+footer .more-imformation .box2 {
+  width: 48%;
+  padding-right: 20px;
+}
+footer .more-imformation .box3 {
+  width: 46%;
+  padding-right: 20px;
+}
+footer .more-imformation .box4 {
+  width: 48%;
+  padding-right: 20px;
+}
+}
+@media (max-width:458px){
+    .wrapper {
+    width: 80%;
+    margin: 0 auto;
+    max-width: 1280px;
+}
+}
+@media (max-width:427px){
+      .wrapper{
+      margin: 0 auto;
+      width: 90%;
+    }
+        .app-store-list {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        padding-right: 0px;
+        justify-content: space-between;
+    }
+}
+@media (max-width:363px){
+  .popular_category {
+    display: flex
+;
+    align-items: center;
+    justify-content: space-between;
+    padding-left: 7px;
+    padding-right: 8px;
+}
+.popular_category h2 {
+  font-size: 18px;
+  line-height: 61.99px;
+  font-weight: 700;
+  color: #F6F6F6;
+}
+.popular_category #toggleBtn {
+  cursor: pointer;
+  width: 23px;
+}
+.copyright {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 36px;
+  padding-bottom: 1px;
+  color: #F6F6F6;
+  text-align: center;
+}
+}
+        </style>
+</head>
+<body>
+
+            <section id="footersecton">
+            <footer>
+                <section class="wrapper">
+                    <div class="more-imformation">
+                        <div class="box1">
+                            <ul class="footer-information">
+                                <li class="footer-heading">
+                                    <h2>Need Help</h2>
+                                </li>
+                                <li class="footer-lists"><a href="/">Contact Us</a></li>
+                                <li class="footer-lists"><a href="/">Track Order</a></li>
+                                <li class="footer-lists"><a href="/">Returns & Refunds</a></li>
+                                <li class="footer-lists"><a href="/">FAQs</a></li>
+                                <li class="footer-lists"><a href="/">Career</a></li>
+                            </ul>
+                        </div>
+                        <div class="box2">
+                            <ul class="footer-information">
+                                <li class="footer-heading">
+                                    <h2>Company</h2>
+                                </li>
+                                <li class="footer-lists"><a href="/">About Us</a></li>
+                                <li class="footer-lists"><a href="/">euphoria Blog</a></li>
+                                <li class="footer-lists"><a href="/">euphoriastan</a></li>
+                                <li class="footer-lists"><a href="/">Collaboration</a></li>
+                                <li class="footer-lists"><a href="/">Media</a></li>
+                            </ul>
+                        </div>
+                        <div class="box3">
+                            <ul class="footer-information">
+                                <li class="footer-heading">
+                                    <h2>More Info</h2>
+                                </li>
+                                <li class="footer-lists"><a href="/">Term and Conditions</a></li>
+                                <li class="footer-lists"><a href="/">Privacy Policy</a></li>
+                                <li class="footer-lists"><a href="/">Shipping Policy</a></li>
+                                <li class="footer-lists"><a href="/">Sitemap</a></li>
+                            </ul>
+
+                        </div>
+                        <div class="box4">
+                            <ul class="footer-information">
+                                <li class="footer-heading">
+                                    <h2>Location</h2>
+                                </li>
+                                <li class="footer-lists"><a href="/">support@euphoria.in</a></li>
+                                <li class="footer-lists"><a href="/">Eklingpura Chouraha, Ahmedabad Main Road</a></li>
+                                <li class="footer-lists"><a href="/">(NH 8- Near Mahadev Hotel) Udaipur, India-
+                                        313002</a></li>
+                            </ul>
+
+                        </div>
+                    </div>
+                    <div class="more-imformation">
+                        <div class="app-store-list">
+                            <div class="store-left">
+                                <span class="facebook"><a href="https://www.facebook.com/" target="_blank"><img
+                                            src="{% static 'assets/facebook.svg' %}" alt="facebook" /></a></span>
+                                <span class="instagram"><a href="https://www.instagram.com/" target="_blank"><img
+                                            src="{% static 'assets/instagram.svg' %}" alt="instagram" /></a></span>
+                                <span class="twitter"><a href="https://www.linkedin.com/home" target="_blank"><img
+                                            src="{% static 'assets/twitter.svg' %}" alt="twitter" /></a></span>
+                                <span class="linkdin"><a href="https://in.linkedin.com/" target="_blank"><img
+                                            src="{% static 'assets/linkedin.svg' %}" alt="linkdin" /></a></span>
+                            </div>
+                            <div class="store-right ">
+                                <a href="/">
+                                    <h2 class="download">Download The App</h2>
+                                </a>
+                                <a href="https://play.google.com/" target="_blank"><img
+                                        src="{% static 'assets/play_store.svg' %}" class="playstore"
+                                        alt="playstore" /></a>
+                                <a href="https://www.apple.com/app-store/" target="_blank"><img
+                                        src="{% static 'assets/app_store.svg' %}" class="playstore"
+                                        alt="app_store" /></a>
+                            </div>
+                        </div>
+
+                    </div>
+                    <hr style="border: 1px solid #BEBCBD; width: 100% ;margin: 25px 0;">
+                    <div class="popular_category ">
+                        <a href="#footersecton">
+                            <h2 style="color: azure;">Popular Categories</h2>
+                        </a>
+                        <img src="{% static 'assets/Icon.svg' %}" id="toggleBtn" alt="icon-image" />
+                    </div>
+                    <div id="content">
+                        <ul>
+                            <li class="footer-heading">
+                                <h2>More Info</h2>
+                            </li>
+                            <li class="footer-lists"><a href="/">Term and Conditions</a></li>
+                            <li class="footer-lists"><a href="/">Privacy Policy</a></li>
+                            <li class="footer-lists"><a href="/">Shipping Policy</a></li>
+                            <li class="footer-lists"><a href="/">Sitemap</a></li>
+                        </ul>
+                    </div>
+                    <hr style="border: 1px solid #BEBCBD; width: 100% ;margin: 25px 0;">
+                    <a href="/">
+                        <p class="copyright">Copyright © 2023 Euphoria Folks Pvt Ltd. All rights reserved.</p>
+                    </a>
+                </section>
+            </footer>
+        </section>
+        <script>
+        var img=document.getElementById("toggleBtn");
+        var content = document.getElementById("content");
+        img.addEventListener("click", function() {
+            content.style.display = (content.style.display === "none") ? "block" : "none";
+            img.style.transform = (img.style.transform === "rotate(0deg)") ? "rotate(180deg)" : "rotate(0deg)";});
+        </script>
+    
+</body>
+</html>

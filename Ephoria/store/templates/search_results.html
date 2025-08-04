@@ -1,0 +1,67 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+      <title>Euphoria</title>
+      <link rel="stylesheet" href="{% static 'css/main.css' %}">
+    <link rel="icon" type="image/svg" sizes="32x32" href="{% static 'assets/Logo.svg' %}">
+          <link rel='stylesheet'
+        href='https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-straight/css/uicons-regular-straight.css'>
+    <link rel='stylesheet'
+        href='https://cdn-uicons.flaticon.com/2.6.0/uicons-solid-straight/css/uicons-solid-straight.css'>
+
+  <style>
+    /* Basic Reset */
+
+    .wrapper{width: 90%; margin: 0 auto;max-width: 1280px;}
+
+.gallery-title {
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 2em;
+  color: #333;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 15px;
+}
+
+.gallery-item {
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 350px;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.05);
+}
+
+  </style>
+</head>
+<body>
+   {% include 'navbar.html' %}
+  <h1 class="gallery-title">Search Results for "{{ query }}"</h1>
+  <section class="wrapper">
+      <div class="gallery">
+      {% for product in results %}
+    <div class="gallery-item"><a href="{% url 'product' product.id %}"><img src="{{ product.image.url }}" alt="{{ product.name }}"></a></div>
+
+    {% endfor %}
+  </div>
+
+  </section>
+  {% include 'footer.html' %}
+
+</body>
+</html>

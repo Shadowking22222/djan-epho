@@ -1,0 +1,500 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+    <link rel='stylesheet'
+        href='https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-straight/css/uicons-regular-straight.css'>
+    <link rel='stylesheet'
+        href='https://cdn-uicons.flaticon.com/2.6.0/uicons-solid-straight/css/uicons-solid-straight.css'>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            border: 0;
+            vertical-align: baseline;
+            font-weight: normal;
+            text-decoration: none;
+            outline: none;
+            -webkit-box-sizing: border-box;
+            -moz-box-sizing: border-box;
+            box-sizing: border-box;
+        }
+
+        ol,
+        ul {
+            list-style: none;
+        }
+
+        @font-face {
+            font-family: 'Caustenlight';
+            src: url('../fonts/Causten-ExtraLight.woff2') format('woff2');
+            /* url('../fonts/Causten-ExtraLight.woff') format('woff'); */
+            font-weight: 200;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: 'Caustenmedium';
+            src: url('../fonts/Causten-Medium.woff2') format('woff2');
+            /* url('../fonts/Causten-Medium.woff') format('woff'); */
+            font-weight: 500;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        html,
+        body {
+            height: 100%;
+            width: 100%;
+            font-family: 'Caustenmedium', sans-serif;
+            color: #3C4242;
+        }
+
+        .wrapper {
+            width: 90%;
+            margin: 0 auto;
+            max-width: 1280px;
+        }
+
+        header {
+            height: 100px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            position: relative;
+            background-color: white;
+            z-index: 1;
+            justify-content: space-between;
+            /* padding: 0 100px; */
+        }
+
+        header h1 img {
+            height: 45px;
+            width: 91px;
+        }
+
+        header .left {
+            display: flex;
+        }
+
+        header .left li {
+            margin-left: 25px;
+        }
+
+        header .left li .menu-list.active_menu {
+            font-weight: bold;
+            color: #222;
+            font-size: 22px;
+        }
+
+        header .left li .menu-list {
+            color: #807D7E;
+            font-size: 22px;
+        }
+
+        header .left li .menu-list:hover {
+            font-weight: bold;
+            color: #222;
+            font-size: 22px;
+        }
+
+        header .center .form {
+            display: flex;
+            background: #F6F6F6;
+            width: 267px;
+            height: 44px;
+            padding-left: 25px;
+            border-radius: 5px;
+        }
+
+        header .center img {
+            width: 20px;
+        }
+
+        header .center .form input {
+            width: 100%;
+            padding-left: 12px;
+            font-size: 16px;
+            background: #F6F6F6;
+            color: #807D7E;
+            border: #F6F6F6;
+            border-radius: 8px;
+        }
+
+        header .right {
+            display: flex;
+        }
+
+        header .right {
+            width: 156px;
+            height: 44px;
+            justify-content: space-between;
+        }
+
+        header .right span {
+            width: 44px;
+            height: 44px;
+            background: #F6F6F6;
+            position: relative;
+            border-radius: 8px;
+
+
+        }
+
+        header .right span a img {
+            width: 17px;
+            height: 17px;
+            position: absolute;
+            top: 12px;
+            left: 10px;
+        }
+
+        .form-main {
+            display: flex;
+            background: #F6F6F6;
+            width: 100%;
+            height: 44px;
+            padding-left: 50px;
+            align-items: center;
+            border-radius: 5px;
+        }
+
+        .form-main input {
+            width: 100%;
+            padding-left: 12px;
+            font-size: 16px;
+            background: #F6F6F6;
+            color: #807D7E;
+            border: #F6F6F6;
+            border-radius: 8px;
+        }
+
+        /* close */
+        header .icons {
+            position: absolute;
+            top: 30px;
+            left: 10px;
+            display: none;
+        }
+
+        header .icons .details {
+            position: relative;
+        }
+
+        header .icons .details #hover {
+            z-index: 2;
+        }
+
+        header .icons .details #hover h1 img:hover ul {
+            display: block;
+        }
+
+        header .icons .details ul {
+            position: absolute;
+            top: -10px;
+            left: 40px;
+            bottom: 0;
+            width: 250px;
+            height: 450px;
+            background: #fff;
+            display: none;
+            text-decoration: none;
+            list-style: none;
+
+        }
+
+        header .icons .details #hover ul li {
+            width: 100%;
+            text-align: center;
+            background: #fff;
+            height: 45px;
+            text-decoration: none;
+            list-style: none;
+        }
+
+        header .icons .details #hover ul li:first-child {
+            margin-top: 80px;
+            margin-bottom: 30px;
+        }
+
+        header .icons .details #hover ul li span a {
+            width: 40px;
+            height: 20px;
+            background: #F6F6F6;
+            border-radius: 5px;
+            padding: 10px;
+            text-decoration: none;
+            list-style: none;
+        }
+
+        header .icons .details #hover ul li a:hover {
+            color: #222;
+            font-weight: bold;
+            border-bottom: 1px solid #3C4242;
+        }
+
+        header .icons .details #hover ul li:nth-child(2) a {
+            color: #222;
+            font-weight: bold;
+            border-bottom: 1px solid #3C4242;
+        }
+
+        header .icons .details #hover ul li a {
+            color: #807d7e;
+
+        }
+
+        header .icons .details #hover:hover ul {
+            display: block;
+            position: absolute;
+            left: -36px;
+            top: - 20px;
+        }
+
+        header .icons .details #hover h1 img {
+            width: 30px;
+            height: 30px;
+        }
+
+        @media (max-width:1105px) {
+            header .icons {
+                position: absolute;
+                top: 30px;
+                left: -4px;
+                display: block;
+            }
+
+            header .left {
+                display: none;
+            }
+
+            header {
+                height: 100px;
+                width: 100%;
+                display: flex;
+                align-items: center;
+                position: relative;
+                background-color: white;
+                z-index: 1;
+                justify-content: space-between;
+                padding: 0px 31px;
+            }
+
+
+        }
+
+        @media (max-width:673px) {
+            header .center .form {
+                display: flex;
+                background: #F6F6F6;
+                width: 199px;
+                height: 44px;
+                padding-left: 25px;
+                border-radius: 5px;
+            }
+        }
+
+        @media (max-width:585px) {
+            header .right #cart-icon {
+                display: none;
+            }
+
+            header .right #heart-icon {
+                display: none;
+            }
+
+            header .right {
+                width: 56px;
+                height: 44px;
+                justify-content: space-between;
+            }
+        }
+
+        @media (max-width:487px) {
+            header .center .form {
+                display: flex;
+                background: #F6F6F6;
+                width: 155px;
+                height: 44px;
+                padding-left: 4px;
+                border-radius: 5px;
+            }
+
+            header h1 img {
+                height: 39px;
+                width: 77px;
+            }
+
+        }
+
+        @media (max-width:418px) {
+            header {
+                height: 100px;
+                width: 100%;
+                display: flex;
+                align-items: center;
+                position: relative;
+                background-color: white;
+                z-index: 1;
+                justify-content: space-between;
+                padding-left: 39px;
+                /* padding: 0px 31px; */
+            }
+        }
+
+        @media (max-width:409px) {
+            header .center {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <section id="main">
+        <section class="wrapper">
+            <header>
+                <!-- image-icon -->
+                <h1>
+                    <a href="/"><img src="{% static 'assets/Logo.svg' %}" alt="logo-image" /></a>
+                </h1>
+
+                <ul class="left">
+                    <li><a class="menu-list" href="{% url 'homepage' %}">Shop</a>
+                    </li>
+                    <li><a class="menu-list" href="{% url 'category' 'men' %}">Men</a>
+                    </li>
+                    <li><a class="menu-list " href="{% url 'category' 'womens' %}">Women</a>
+                    </li>
+                    <li><a class="menu-list" href="{% url 'category' 'Combos' %}">Combos</a>
+                    </li>
+                    <li><a class="menu-list" href="{% url 'category' 'Joggers' %}">Joggers</a></li>
+                </ul>
+                <div class="center">
+                    <!-- form- -->
+                    <form class="form" action="{% url 'search' %}" method="get">
+                        <img src="{% static 'assets/search.svg' %}" alt="search-logo" />
+                        <input type="text" name="q" placeholder="Search">
+                    </form>
+
+                </div>
+                <div class="right">
+                    <!-- Heart Icon -->
+                    <span id="heart-icon">
+                        {% if user.is_authenticated %}
+                        <a href="/"><img src="{% static 'assets/heart.svg' %}" alt="heart-logo" /></a>
+                        {% else %}
+                        <a href="{% url 'login' %}" onclick="return confirm('Do you want to log in?')">
+                            <img src="{% static 'assets/heart.svg' %}" alt="heart-logo" />
+                        </a>
+                        {% endif %}
+                    </span>
+
+                    <!-- User Profile or Login Icon -->
+                    <span style="display: flex;align-items:center;justify-content: center;">
+                        {% if user.is_authenticated %}
+                        {% if user.profile.image %}
+                        <a href="{% url 'logout' %}" onclick="return confirm('Are you sure you want to log out?')">
+                            <img src="{{ user.profile.image.url }}" alt="user-logo"
+                                style="width: 30px; height: 30px; border-radius: 50%;" />
+                        </a>
+                        {% else %}
+                        <a style="background-color: orange;color: #fff;padding: 6px 11px;border-radius: 50%;"
+                            href="{% url 'logout' %}" onclick="return confirm('Are you sure you want to log out?')">
+                            {{ user.first_name|default:user.username|slice:":1"|upper }}
+                        </a>
+                        <!-- <div class="letter-avatar">
+                                    {{ user.first_name|default:user.username|slice:":1"|upper }}
+                                </div> -->
+                        {% endif %}
+
+                        {% else %}
+                        <a href="{% url 'login' %}">
+                            <img src="{% static 'assets/user.svg' %}" alt="user-logo" />
+                        </a>
+                        {% endif %}
+                    </span>
+
+                    <!-- Shopping Cart Icon -->
+                    <span id="cart-icon">
+                        {% if user.is_authenticated %}
+                        <a href="{% url 'view_cart' %}">
+                            <img src="{% static 'assets/shopping cart.svg' %}" alt="shopping-logo" />
+                        </a>
+                        {% else %}
+                        <a href="{% url 'login' %}" onclick="return confirm('Do you want to log in?')">
+                            <img src="{% static 'assets/shopping cart.svg' %}" alt="shopping-logo" />
+                        </a>
+                        {% endif %}
+                    </span>
+                </div>
+
+                <div class="icons">
+                    <div class="details">
+                        <div id="hover">
+                            <h1><img class="menu" src="{% static 'assets/menu.svg' %}" alt="menu_image" /></h1>
+                            <ul>
+                                <li>
+                                    <form class="form-main" action="{% url 'search' %}">
+                                        <img src="{% static 'assets/search.svg' %}" alt="search-logo" />
+                                        <input type="text" name="q" placeholder="search">
+                                    </form>
+                                </li>
+                                <li>
+                                    <span>
+                                        {% if user.is_authenticated %}
+                                        <a href="/"><img src="{% static 'assets/heart.svg' %}" alt="heart-logo" /></a>
+                                        {% else %}
+                                        <a href="{% url 'login' %}" onclick="return confirm('Do you want to log in?')">
+                                            <img src="{% static 'assets/heart.svg' %}" alt="heart-logo" />
+                                        </a>
+                                        {% endif %}
+                                    </span>
+                                    <span>
+                                        {% if user.is_authenticated %}
+                                        <a href="{% url 'view_cart' %}">
+                                            <img src="{% static 'assets/shopping cart.svg' %}" alt="shopping-logo" />
+                                        </a>
+                                        {% else %}
+                                        <a href="{% url 'login' %}" onclick="return confirm('Do you want to log in?')">
+                                            <img src="{% static 'assets/shopping cart.svg' %}" alt="shopping-logo" />
+                                        </a>
+                                        {% endif %}
+
+
+                                    </span>
+                                </li>
+                                <li><a href="{% url 'homepage' %}">Shop</a></li>
+                                <li><a href="{% url 'category' 'men' %}">Men</a></li>
+                                <li><a href="{% url 'category' 'womens' %}">Women</a></li>
+                                <li><a href="{% url 'category' 'Combos' %}">Combos</a></li>
+                                <li><a href="{% url 'category' 'Joggers' %}">Joggers</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+        </section>
+    </section>
+
+    <script>
+          const links = document.querySelectorAll('.menu-list');
+  const currentPath = window.location.pathname;
+
+  links.forEach(link => {
+    if (link.getAttribute('href') === currentPath) {
+      link.classList.add('active_menu');
+    }
+  });
+    </script>
+
+</body>
+
+</html>
